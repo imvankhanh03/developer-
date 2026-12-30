@@ -1,0 +1,143 @@
+Thực hành: https://www.w3schools.com/w3css/tryw3css_templates_band.htm
+1. Phân tích
+    - header 
+    - slider 
+    - content 
+        - about 
+        - tour 
+        - contact 
+        - img 
+    - footer
+2. Dựng base (xây móng)
+3. Xây dựng từng phần theo phân tích 
+4. Hoàn thiện
+
+từng phần của giao diện 
+Header / Navbar (Thanh điều hướng): Chứa logo, menu chính, thanh tìm kiếm, nút đăng nhập/tài khoản.
+Hero / Banner: Khối mở đầu nổi bật (tiêu đề lớn, mô tả ngắn, CTA, ảnh/gradient nền).
+Sidebar (Thanh bên): Menu phụ, bộ lọc, hoặc cây thư mục (hay gặp ở trang quản trị/dashboard).
+Main / Content Area (Vùng nội dung chính): Nơi hiển thị trọng tâm của trang (bài viết, danh sách sản phẩm, bảng dữ liệu).
+Card (Thẻ): Khối độc lập gom thông tin ngắn gọn (ảnh, tiêu đề, giá, nút hành động).
+Breadcrumb (Đường dẫn phân cấp): Cho biết vị trí hiện tại (Trang chủ > Sách > Lập trình).
+Pagination (Phân trang): Điều hướng qua lại giữa các trang dữ liệu.
+Modal / Dialog (Hộp thoại nổi): Cửa sổ bật lên đè nội dung để xác nhận xóa, mở form nhanh.
+Toast / Alert (Thông báo): Phản hồi ngắn (Lưu thành công, Lỗi kết nối).
+Footer (Chân trang): Bản quyền, liên kết pháp lý, thông tin liên hệ, sơ đồ trang.
+
+
+==================================
+1. Xây dựng được giao diện website
+2. Phân tích giao diện website
+3. Đặt tên class theo tiêu chuẩn BEM 
+4. Xây dựng layout với Flexbox
+5. Làm hiệu ứng với animation
+6. Xây dựng giao diện Responsive 
+7. Rất nhiều các kỹ thuật nâng cao khác
+
+
+I> Các thẻ HTML thông dụng 
+1. h1 - h6
+2. p - paragraph 
+3. img 
+4. a
+5. ul, ol, li
+6. table
+7. input 
+8. button 
+9. div 
+10. Attribute trong HTML là gì? 
+    - thuộc tính được thêm vào thẻ html 
+
+II> CSS 
+1. Sử dụng CSS trong HTML
+    - Internal - Viết trong file html qua thẻ style 
+    - External - Link css vào thẻ html 
+    - Inline - viết css trong thẻ html 
+2. CSS Selector 
+    - Nhóm cơ bản: * (mọi thẻ), tag (tên thẻ), .class, #id, [attr] / [attr="val"] (thuộc tính, thêm i ở cuối như [type="text" i] để không phân biệt hoa/thường).
+    - Nhóm quan hệ (Combinators):
+    - A, B: gộp nhiều selector cùng nhận style.
+    - A B: hậu duệ ở mọi cấp sâu.
+    - A > B: con trực tiếp.
+    - A + B: anh/chị em kề ngay sau.
+    - A ~ B: anh/chị em đứng sau (cùng cha).
+    - Pseudo-class (trạng thái/vị trí): :hover, :focus, :focus-within, :checked, :disabled, :nth-child(...), :not(...), :is(...), :where(...).
+    - Pseudo-element (phần ảo): ::before, ::after, ::placeholder, ::selection. 
+3. Độ ưu tiên trong CSS 
+4. Sử dụng Biến trong CSS 
+:root {
+    --text-color: red;
+}
+
+h1 {
+    color: var(--text-color);
+}
+5. Các đợn vị trong CSS
+    5.1 Absolute units? (tuyệt đối)
+    - (px) 
+    - pt 
+    - cm 
+    - mm 
+    - inch 
+    - pc
+    5.2 Relative units? (tương đối)
+    - (%) 
+    - (rem) - phụ thuộc vào thẻ html 
+    - (em) - phụ thuộc vào thẻ gần nhất chứa nó 
+    - (vw) - độ chiều ngang
+    - (vh) - độ chiều dọc 
+    - vmin 
+    - vmax 
+    - ex 
+    - ch
+6. Một số hàm thông dụng 
+    - var()
+    - linear-gradient()
+    - rgba() - màu và alpha tạo trong suốt
+    - rgb() - màu 
+    - calc() - tính toán
+    - attr()
+7.Pseudo classes(lớp giả) trong CSS 
+    - :root 
+    - :hover
+    - :active 
+    - :first-child
+    - :last-child
+8. Pseudo elements(phần tử giả) trong CSS
+    - ::before
+    - ::after
+    - ::first-letter
+    - ::first-line 
+    - ::selection
+
+9. Display
+    - block - Chiếm trọn chiều ngang có sẵn, xuống dòng sau nó; nhận width/height, margin, padding.
+    - inline - Nằm cùng hàng với chữ; không nhận width/height, margin-top/bottom ít tác dụng trực tiếp.
+    - inline-block - Nằm cùng hàng như inline, nhưng nhận đủ width/height và margin/padding.
+    - flex - Bật Flexbox cho phần tử con (căn hàng ngang/dọc, chia khoảng cách linh hoạt).
+    - grid - Bật CSS Grid (chia lưới 2 chiều hàng & cột).
+    - none - Ẩn hoàn toàn và không giữ chỗ trong layout (khác visibility: hidden).
+    - contents - Bỏ qua box của chính phần tử này, đưa con của nó lên tham gia layout của cha (cẩn thận accessibility).
+
+III> Đệm, viền và khoảng lề 
+1. Padding(đệm)
+2. Border(đường viền)
+3. Margin(khoảng cách lề)
+4. Box-sizing 
+
+IV> Thuộc tính tạo nền 
+1. background-color - Màu nền
+2. background-image - Ảnh nền
+3. background-repeat - lặp lại ảnh nền 
+4. background-position - Vị trí đặt ảnh nền (trục X, Y hoặc từ khóa)
+5. background-size - Kích thước ảnh nền
+6. background-attachment - Nền cuộn theo trang hay cố định
+7. background-origin - Mốc bắt đầu tính vị trí/kích thước nền
+8. Shorthand background
+9. Các giá trị màu sắc trong css 
+
+V> Thuộc tính vị trí
+1. CSS position relative (vị trí tương đối)
+2. CSS position absolute (vị trí tuyệt đối)
+3. CSS position fixed (vị trí phụ thuộc vào khung trình duyệt)
+4. CSS position stickey (vị trí bám dính)
