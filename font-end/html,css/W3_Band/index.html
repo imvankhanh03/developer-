@@ -1,274 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The band</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="stylesheet" href="./assets/css/responsive.css">
-  <!-- Thêm thư viện font icon -->
-  <link rel="stylesheet" href="./assets/fonts/themify-icons-font/themify-icons/themify-icons.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Band</title>
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
 </head>
-
 <body>
-  <div id="main">
-    <div id="header">
-      <!-- Begin: Nav -->
-      <ul id="nav">
-        <li><a href="#">Home</a></li>
-        <li><a href="#band">Band</a></li>
-        <li><a href="#tour">Tour</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li>
-          <a href="#">
-            More
-            <!-- Thẻ i có thể dùng để thêm icon -->
-            <i class="nav-arrow-down ti-angle-down"></i>
-          </a>
-          <ul class="subnav">
-            <li><a href="#">Merchandise</a></li>
-            <li><a href="#">Extras</a></li>
-            <li><a href="#">Media</a></li>
-          </ul>
-        </li>
-      </ul>
-      <!-- End: Nav -->
-      <!-- Begin: Search button -->
-      <div class="search-btn">
-        <i class="search-icon ti-search"></i>
-      </div>
-      <!-- End: Search button -->
-    <button type="button" class="menu-btn" aria-label="Mở menu" aria-expanded="false">
-    <i class="ti-menu"></i>
-</button>
-    </div>
+    <div id="main">
+        <!-- Header -->
+        <header id="header">
+            <ul id="nav">
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#band">Ban nhạc</a></li>
+                <li><a href="#tour">Lịch diễn</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+                <li>
+                    <a href="#">
+                        Khác <i class="fa-solid fa-caret-down"></i>
+                    </a>
+                    <ul class="subnav">
+                        <li><a href="#">Đồ lưu niệm</a></li>
+                        <li><a href="#">Bản mở rộng</a></li>
+                        <li><a href="#">Truyền thông</a></li>
+                    </ul>
+                </li>
+            </ul>
 
-    <div id="slider">
-      <div class="text-content">
-        <h2 class="text-heading">Chicago</h2>
-        <div class="text-description">Thank you, Chicago - A night we won't forget.</div>
-      </div>
-    </div>
-    <div id="content">
-      <!-- About section -->
-      <div id="band" class="content-section">
-        <h2 class="section-heading">THE BAND</h2>
-        <p class="section-sub-heading">We love music</p>
-        <p class="about-text">
-          We have created a fictional band website. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-          ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-          velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor
-          incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-          laboris nisi ut aliquip ex ea commodo consequat.
-        </p>
-        <div class="row members-list">
-          <div class="col col-third text-center">
-            <p class="member-name">Name</p>
-            <img src="./assets/img/member/member1.jpg" alt="Name" class="member-img">
-          </div>
-          <div class="col col-third text-center">
-            <p class="member-name">Name</p>
-            <img src="./assets/img/member/member1.jpg" alt="Name" class="member-img">
-          </div>
-          <div class="col col-third text-center">
-            <p class="member-name">Name</p>
-            <img src="./assets/img/member/member1.jpg" alt="Name" class="member-img">
-          </div>
-        </div>
-      </div>
-
-      <!-- Tour section -->
-      <div id="tour" class="tour-section">
-        <div class="content-section">
-          <h2 class="section-heading text-white">TOUR DATES</h2>
-          <p class="section-sub-heading text-white">Remember to book your tickets!</p>
-
-          <!-- Tickets -->
-          <ul class="tickets-list">
-            <li>September <span class="sold-out">Sold out</span></li>
-            <li>October <span class="sold-out">Sold out</span></li>
-            <li>November <span class="quantity">3</span></li>
-          </ul>
-
-          <!-- Places -->
-          <div class="row places-list">
-            <div class="col col-third">
-              <img src="./assets/img/places/place1.jpg" alt="New York" class="place-img">
-              <div class="place-body">
-                <h3 class="place-heading">New York</h3>
-                <p class="place-time">Fri 27 Nov 2016</p>
-                <p class="place-desc">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                <button class="btn js-buy-ticket">Buy Ticket</button>
-              </div>
+            <!-- Search Button (Desktop) -->
+            <div class="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
             </div>
 
-            <div class="col col-third">
-              <img src="./assets/img/places/place2.jpg" alt="Paris" class="place-img">
-              <div class="place-body">
+            <!-- Mobile Menu Button -->
+            <div id="mobile-menu" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </header>
 
-                <h3 class="place-heading">Paris</h3>
-                <p class="place-time">Fri 27 Nov 2016</p>
-                <p class="place-desc">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                <button class="btn js-buy-ticket">Buy Ticket</button>
-              </div>
+        <!-- Slider / Hero Section -->
+        <div id="slider">
+            <div class="text-content">
+                <h2 class="text-heading">New York</h2>
+                <p class="text-description">Bầu không khí âm nhạc sôi động tại quảng trường trung tâm.</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="content">
+            <!-- About / Band Section -->
+            <section id="band" class="content-section">
+                <h2 class="section-heading">THE BAND</h2>
+                <p class="section-sub-heading">We love music</p>
+                <p class="about-text">
+                    Chúng tôi là một ban nhạc độc lập với niềm đam mê bất tận dành cho rock và indie. Mỗi buổi biểu diễn là một hành trình cảm xúc, nơi âm thanh, ánh sáng và khán giả hòa làm một. Dù ở những sân khấu nhỏ ấm cúng hay các đại nhạc hội ngoài trời, năng lượng trên sân khấu luôn là điều chúng tôi trân trọng nhất.
+                </p>
+
+                <div class="row member-list">
+                    <div class="col col-third s-col-full text-center">
+                        <p class="member-name">Minh Quân</p>
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" alt="Vocal" class="member-img">
+                    </div>
+                    <div class="col col-third s-col-full text-center">
+                        <p class="member-name">Hoàng Nam</p>
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=500&q=80" alt="Guitar" class="member-img">
+                    </div>
+                    <div class="col col-third s-col-full text-center">
+                        <p class="member-name">Tuấn Anh</p>
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80" alt="Drums" class="member-img">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tour Section -->
+            <section id="tour" class="tour-section">
+                <div class="content-section">
+                    <h2 class="section-heading text-white">TOUR DATES</h2>
+                    <p class="section-sub-heading text-white">Đừng quên đặt vé sớm cho đêm diễn gần bạn!</p>
+
+                    <!-- Ticket Status List -->
+                    <ul class="tickets-list">
+                        <li>Tháng 9 <span class="sold-out">Hết vé</span></li>
+                        <li>Tháng 10 <span class="sold-out">Hết vé</span></li>
+                        <li>Tháng 11 <span class="quantity">3</span></li>
+                    </ul>
+
+                    <!-- Places List -->
+                    <div class="row places-list">
+                        <div class="col col-third s-col-full mt-16">
+                            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=600&q=80" alt="New York" class="place-img">
+                            <div class="place-body">
+                                <h3 class="place-heading">New York</h3>
+                                <p class="place-time">Thứ 6, 27 Thg 11</p>
+                                <p class="place-desc">Đêm diễn mở màn tại nhà hát trung tâm với hơn 2.000 khán giả.</p>
+                                <button class="btn js-buy-ticket s-full-width">Mua vé</button>
+                            </div>
+                        </div>
+
+                        <div class="col col-third s-col-full mt-16">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="Paris" class="place-img">
+                            <div class="place-body">
+                                <h3 class="place-heading">Paris</h3>
+                                <p class="place-time">Thứ 7, 28 Thg 11</p>
+                                <p class="place-desc">Không gian âm nhạc acoustic kết hợp ánh sáng ngoài trời tại Paris.</p>
+                                <button class="btn js-buy-ticket s-full-width">Mua vé</button>
+                            </div>
+                        </div>
+
+                        <div class="col col-third s-col-full mt-16">
+                            <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=600&q=80" alt="San Francisco" class="place-img">
+                            <div class="place-body">
+                                <h3 class="place-heading">San Francisco</h3>
+                                <p class="place-time">Chủ nhật, 29 Thg 11</p>
+                                <p class="place-desc">Đêm diễn khép lại tour với những bản hit mới nhất của ban nhạc.</p>
+                                <button class="btn js-buy-ticket s-full-width">Mua vé</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="content-section">
+                <h2 class="section-heading">CONTACT</h2>
+                <p class="section-sub-heading">Hâm mộ? Hãy để lại lời nhắn cho chúng tôi!</p>
+
+                <div class="row contact-content">
+                    <div class="col col-half s-col-full contact-info">
+                        <p><i class="fa-solid fa-location-dot"></i> Chicago, US</p>
+                        <p><i class="fa-solid fa-phone"></i> Điện thoại: <a href="tel:+00151515">+00 151515</a></p>
+                        <p><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:mail@theband.com">mail@theband.com</a></p>
+                    </div>
+                    <div class="col col-half s-col-full contact-form">
+                        <form action="#">
+                            <div class="row">
+                                <div class="col col-half s-col-full">
+                                    <input type="text" placeholder="Tên của bạn" required class="form-control">
+                                </div>
+                                <div class="col col-half s-col-full s-mt-8">
+                                    <input type="email" placeholder="Email" required class="form-control">
+                                </div>
+                            </div>
+                            <div class="row mt-8">
+                                <div class="col col-full">
+                                    <input type="text" placeholder="Lời nhắn" required class="form-control">
+                                </div>
+                            </div>
+                            <input class="btn pull-right mt-16 s-full-width" type="submit" value="GỬI">
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1400&q=80" alt="City Map">
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="socials-list">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">Thiết kế giao diện thực hành HTML & CSS Responsive</p>
+        </footer>
+    </div>
+
+    <!-- Modal Mua vé -->
+    <div class="modal js-modal">
+        <div class="modal-container js-modal-container">
+            <div class="modal-close js-modal-close">
+                <i class="fa-solid fa-xmark"></i>
             </div>
 
-            <div class="col col-third">
-              <img src="./assets/img/places/place3.jpg" alt="San Francisco" class="place-img">
-              <div class="place-body">
-                <h3 class="place-heading">San Francisco</h3>
-                <p class="place-time">Fri 27 Nov 2016</p>
-                <p class="place-desc">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                <button class="btn js-buy-ticket">Buy Ticket</button>
-              </div>
+            <header class="modal-header">
+                <i class="fa-solid fa-ticket" style="margin-right: 12px;"></i>
+                Đặt vé
+            </header>
+
+            <div class="modal-body">
+                <label for="ticket-quantity" class="modal-label">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Vé, $15 một người
+                </label>
+                <input id="ticket-quantity" type="number" min="1" class="modal-input" placeholder="Số lượng vé?">
+
+                <label for="ticket-email" class="modal-label">
+                    <i class="fa-solid fa-user"></i>
+                    Gửi tới email
+                </label>
+                <input id="ticket-email" type="email" class="modal-input" placeholder="Nhập email nhận vé...">
+
+                <button id="buy-tickets">
+                    Thanh toán <i class="fa-solid fa-check"></i>
+                </button>
             </div>
-          </div>
+
+            <footer class="modal-footer">
+                <p class="modal-help">Cần hỗ trợ? <a href="#">Liên hệ</a></p>
+            </footer>
         </div>
-      </div>
-
-      <!-- Begin: Contact section -->
-      <div id="contact" class="content-section">
-        <h2 class="section-heading">CONTACT</h2>
-        <p class="section-sub-heading">Fan? Drop a note!</p>
-        <div class="row contact-content">
-          <div class="col col-half contact-infor">
-            <p><i class="ti-location-pin"></i>Chicago, US</p>
-            <p><i class="ti-mobile"></i>Phone: +00 151515</p>
-            <p><i class="ti-email"></i>Email: mail@mail.com</p>
-          </div>
-          <div class="col col-half contact-form">
-            <form action="">
-              <div class="row">
-                <div class="col col-half">
-                  <input type="text" name="" id="" class="form-control" placeholder="Name" required>
-                </div>
-                <div class="col col-half">
-                  <input type="email" name="" id="" class="form-control" placeholder="Email" required>
-                </div>
-              </div>
-              <div class="row mt-8">
-                <div class="col col-full">
-                  <input type="email" name="" id="" class="form-control" placeholder="Message" required>
-                </div>
-              </div>
-              <input class="btn pull-right mt-16" type="submit" value="SEND">
-            </form>
-          </div>
-        </div>
-      </div>
-      <!-- End: Contact section -->
-
-      <div class="map-section">
-        <img src="./assets/img/map/map1.jpg" alt="">
-      </div>
     </div>
-    <div id="footer">
-      <div class="socials-list">
-        <a href=""><i class="ti-facebook"></i></a>
-        <a href=""><i class="ti-instagram"></i></a>
-        <a href=""><i class="ti-youtube"></i></a>
-        <a href=""><i class="ti-pinterest"></i></a>
-        <a href=""><i class="ti-twitter"></i></a>
-        <a href=""><i class="ti-linkedin"></i></a>
-      </div>
-      <p class="copyright">Powered by <a href="">w3.css</a></p>
-    </div>
-  </div>
 
-  <!-- Modal buy ticket-->
-  <div class="modal js-modal">
-    <div class="modal-container js-modal-container">
-      <div class="modal-close js-modal-close">
-        <i class="ti-close modal-close"></i>
-      </div>
-      <header class="modal-header">
-        <i class="ti-bag modal-buy-ticket"></i>
-        Tickets
-      </header>
-      <div class="modal-body">
-        <!--Label là nhãn của thẻ input, giá trị for là bắt buộc và phải trùng với tên id trong input -->
-        <!-- khi click vào label sẽ hover vào thẻ input tương ứng dựa vào id đó -->
-        <label for="ticket-quantity" class="modal-label">
-          <i class="ti-shopping-cart"></i>
-          Tickets, $15 per person
-        </label>
-        <input id="ticket-quantity" type="text" class="modal-input" placeholder="How many?">
+    <!-- JavaScript xử lý Modal & Mobile Menu -->
+    <script>
+        // 1. Xử lý Mobile Menu
+        const header = document.getElementById('header');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const headerHeight = header.clientHeight;
 
-        <label for="ticket-email" class="modal-label">
-          <i class="ti-user"></i>
-          Send to
-        </label>
-        <input id="ticket-email" type="email" class="modal-input" placeholder="Enter email...">
+        mobileMenu.onclick = function() {
+            const isClosed = header.clientHeight === headerHeight;
+            if (isClosed) {
+                header.style.height = 'auto';
+            } else {
+                header.style.height = null;
+            }
+        };
 
-        <button id="buy-tickets">
-          Pay <i class="ti-check"></i>
-        </button>
+        // Tự động đóng menu khi chọn item
+        const menuItems = document.querySelectorAll('#nav li a[href*="#"]');
+        for (let i = 0; i < menuItems.length; i++) {
+            const menuItem = menuItems[i];
+            menuItem.onclick = function(event) {
+                const isParentMenu = this.nextElementSibling && this.nextElementSibling.classList.contains('subnav');
+                if (isParentMenu) {
+                    event.preventDefault();
+                } else {
+                    header.style.height = null;
+                }
+            };
+        }
 
-      </div>
-      <footer class="modal-footer">
-        <p class="modal-help">Need <a href="">help?</a></p>
-      </footer>
-    </div>
-  </div>
+        // 2. Xử lý Modal Mua vé
+        const buyBtns = document.querySelectorAll('.js-buy-ticket');
+        const modal = document.querySelector('.js-modal');
+        const modalContainer = document.querySelector('.js-modal-container');
+        const modalClose = document.querySelector('.js-modal-close');
 
-  <!-- Xử lí hành động open và close modal -->
-  <script>
-    // Các khai báo truy vấn phần tử bằng class ở html
-    const buyBtns = document.querySelectorAll('.js-buy-ticket')
-    const modal = document.querySelector('.js-modal')
-    const modalContainer = document.querySelector('.js-modal-container')
-    const modalClose = document.querySelector('.js-modal-close')
+        function showBuyTickets() {
+            modal.classList.add('open');
+        }
 
-    const header = document.querySelector('#header')
-    const menuBtn = document.querySelector('.menu-btn')
+        function hideBuyTickets() {
+            modal.classList.remove('open');
+        }
 
-    menuBtn.addEventListener('click', function () {
-        const isOpen = header.classList.toggle('open')
-        menuBtn.setAttribute('aria-expanded', isOpen)
-    })
+        for (const buyBtn of buyBtns) {
+            buyBtn.addEventListener('click', showBuyTickets);
+        }
 
-    for (const link of document.querySelectorAll('#nav a')) {
-        link.addEventListener('click', function (event) {
-        // Bấm "More" thì giữ menu mở, các mục khác thì đóng menu
-        if (link.nextElementSibling) {
-        event.preventDefault()
-        return
-    }
-    header.classList.remove('open')
-    menuBtn.setAttribute('aria-expanded', false)
-  })
-}
-
-    // Hàm hiển thị modal mua vé (Thêm class open vào modal)
-    function showBuyTickets() {
-      modal.classList.add('open')
-    }
-
-    // Hàm ẩn modal mua vé (gỡ bỏ class open khỏi modal)
-    function hideBuyTickets() {
-      modal.classList.remove('open')
-    }
-
-    // Lặp qua từng thẻ button và nghe hành vi click
-    for (const buyBtn of buyBtns) {
-      buyBtn.addEventListener('click', showBuyTickets)
-    }
-
-    // Nghe hành vi click vào nút button close
-    modalClose.addEventListener('click', hideBuyTickets)
-
-    // Nghe hành vi gỡ bỏ class open khỏi modal khi click vào không gian bên ngoài modal
-    modal.addEventListener('click', hideBuyTickets)
-
-    // Ngừng việc nổi bọt, nghĩa là không ảnh hưởng đến phần tử con từ hành động của phần tử cha
-    modalContainer.addEventListener('click', function (event) {
-      // Hàm ngừng việc nổi bọt
-      event.stopPropagation()
-    })
-  </script>
+        modalClose.addEventListener('click', hideBuyTickets);
+        modal.addEventListener('click', hideBuyTickets);
+        modalContainer.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+    </script>
 </body>
-
 </html>

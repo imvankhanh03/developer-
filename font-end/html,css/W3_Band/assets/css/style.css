@@ -1,579 +1,469 @@
 /* Reset CSS */
-/* 
-1. Vị trí
-2. Kích thước
-3. Màu sắc
-4. Kiểu dáng (Kiểu chữ, hình tròn, vuông,...) */
-
-/* 
-Nguyên tắc làm việc
-1. Từ ngoài vào trong
-2. Từ trên xuống dưới
-3. Từ tổng quan đến chi tiết
- */
-
- /* Khi sử dụng float, các phần tử phía sau có thể bị trôi lên hoặc bao bọc quanh phần tử float, 
- làm hỏng bố cục trang web. Thuộc tính clear giúp ngăn chặn điều này bằng cách buộc phần tử đứng sau phải xuống dưới phần tử đã float, 
- thay vì bị đẩy lên bên cạnh. */
-/* clear: left; → Ngăn phần tử này (đoạn văn) đứng cạnh phần tử float: left (hình ảnh).
-clear: right; → Ngăn phần tử này đứng cạnh phần tử float: right.
-clear: both; → Ngăn phần tử này đứng cạnh bất kỳ phần tử nào có float (dù là trái hay phải). */
-
-/* Common - Các class dùng chung, nhằm tối ưu code */
-.clear {
-  clear: both;
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
 
-/* Bất cứ đoạn code nào khi thêm class này thì chữ cũng sẽ có màu trắng */
+html {
+    scroll-behavior: smooth;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Common classes */
 .text-white {
-  color: #fff !important;
+    color: #fff !important;
 }
 
 .text-center {
-  text-align: center !important;
+    text-align: center !important;
 }
 
 .pull-right {
-  float: right !important;
-}
-
-.mt-8 {
-  margin-top: 8px !important;
-}
-
-.mt-16 {
-  margin-top: 16px !important;
-}
-
-/* Create system - hệ thống lưới hay tiêu chuẩn thiết kế */
-.row {
-  margin-left: -8px;
-  margin-right: -8px;
-}
-
-/* Pseudo code - Mã giã: Đây là cách viết html trong css 
-DÙng cái này không cần dùng div clear*/
-.row::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
-.col {
-  float: left;
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-.col-full {
-  width: 100%;
-}
-
-.col-half {
-  width: 50%;
-}
-
-.col-third {
-  width: 33.33333%;
+    float: right !important;
 }
 
 .btn {
-  color: #fff;
-  background-color: #000;
-  text-decoration: none;
-  padding: 11px 16px;
-  display: inline-block;
-  margin-top: 15px;
-  border: none;
-  cursor: pointer;
+    color: #fff;
+    background-color: #000;
+    text-decoration: none;
+    padding: 11px 16px;
+    display: inline-block;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .btn:hover {
-  background-color: #ccc;
-  color: #000;
-}
-/* Áp dụng lên tất cả các phần tử */
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+    color: #000;
+    background-color: #ccc;
 }
 
-/* Chỉ sử dụng cho những phần tử chứa chữ */
-html {
-    scroll-behavior: smooth;
-  /* theo thứ tự là: font - font - chủng font */
-  font-family: Arial, Helvetica, sans-serif;
+.mt-8 { margin-top: 8px !important; }
+.mt-16 { margin-top: 16px !important; }
+
+.row {
+    margin-left: -8px;
+    margin-right: -8px;
 }
 
-/* main */
-#main {
-  
+.row::after {
+    content: "";
+    display: block;
+    clear: both;
 }
 
+.col {
+    float: left;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.col-full { width: 100%; }
+.col-half { width: 50%; }
+.col-third { width: 33.33333%; }
+
+/* Header */
 #header {
-   height: 46px;
-   background-color: black;
-   /* Thêm thuộc tính bám dính fixed vào header khi trình duyệt dài hơn trang web 
-   và giúp thẻ header đứng tĩnh*/
-   position: fixed;
-   /* Đảm bảo trên mọi trình duyệt top=0 */
-   top: 0;
-   /* Dính 2 bên header vào 2 bên màn hình */
-   left: 0;
-   right: 0;
-   /* Thuộc tính giúp chìm nổi phần tử */
-   z-index: 1;
-}
-
-#nav, .subnav {
-  /* Kiểu danh sách mặc đinh là none, áp dụng cho ul li */
-  list-style-type: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    background-color: #000;
+    z-index: 100;
 }
 
 #nav {
-  /* Làm mất tính kế thừa 100% chiều ngang thẻ cha là header */
-  display: inline-block;
+    display: inline-block;
 }
 
-/* Chỉ cho phần tử li ở cấp 1 có thuộc tính inline-block */
+#nav, .subnav {
+    list-style-type: none;
+}
+
 #nav > li {
-  display: inline-block;
+    display: inline-block;
+    position: relative;
 }
 
-/* Các thẻ li bên trong nav */
-#nav li {
-  /* Các phần tử li là con của nav sẽ mang thuộc tính relative */
-  position: relative;
+#nav > li > a {
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 46px;
+    padding: 0 24px;
+    display: block;
+    font-size: 15px;
 }
 
-/* Subnav hay submenu(Theo nguồn tra được) là thư mục con của nav hay của menu */
-/* Cách biểu diễn này giúp sử dụng các thuộc tính bên trong subnav 
-và chỉ ảnh hưởng đến subnav là con của nav */
+#nav > li:hover > a,
+#nav .subnav li:hover a {
+    color: #000;
+    background-color: #ccc;
+}
+
 #nav .subnav {
-  /* Ẩn phần tử thẻ li */
-  display: none;
-  /* Chiều dài tối thiểu */
-  min-width: 160px;
-  /* Phần tử có id subnav sẽ chịu ảnh hưởng của #nav li {} */
-  position: absolute;
-  background-color: #fff;
-  /* Lớp bóng đổ */
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+#nav li:hover .subnav {
+    display: block;
 }
 
 #nav .subnav a {
-  color: #000;
-  /* Dùng nguyên tắc kích thước chia hết cho 4 tạo khoảng cách */
-  padding: 0 12px;
-  /* Thuộc tính này chỉ định chiều cao của 1 dòng, dùng để tạo khoảng cách giữa các dòng */
-  /* Xét lại chiều cao các phần tử trong subnav cho ngắn lại*/
-  line-height: 38px;
+    color: #000;
+    padding: 0 16px;
+    line-height: 38px;
+    display: block;
+    text-decoration: none;
+    font-size: 15px;
 }
 
-/* Css vào hậu duệ trực tiếp */
-#nav > li > a {
-  color: #fff;
-  /* Chữ viết hoa */
-  text-transform: uppercase;
+.mobile-menu-btn,
+.search-btn {
+    float: right;
+    padding: 0 21px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 46px;
+    cursor: pointer;
 }
 
-/* Css vào thẻ a là con của li là con của nav */
-#nav li a {
-  /* Theo giả thuyết của mình, 
-  thẻ a chịu ảnh hưởng thẻ li nên tất cả các thẻ li và a bên trong #nav sẽ chịu ảnh hưởng thuộc tính block, 
-  mà bên trên hậu duệ trực tiếp(trực hệ hay child-selector) của #nav là li đã chịu ảnh hưởng của thuộc tính inline-block 
-  nên các phần tử child-selector đó nằm trên 1 dòng, các phần tử thẻ a là ăn theo chứa thuộc tính block 
-  là chiếm toàn bộ phần chiều dài của nó trong giới hạn phạm vi li */
-  display: block;
-  text-decoration: none;
-  top: 100%;
-  left: 0;
-  /* Khoảng cách giữa chữ và khoảng trống: Phần tử: ([<->Chữ<->]) (hình dung theo chiều dọc)*/
-  line-height: 46px;
-  padding: 0 24px;
+.mobile-menu-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: none;
 }
 
-/* Hiển thị phần subnav hay ghi đè display:none*/
-#nav li:hover .subnav {
-  display: block;
+.search-btn:hover {
+    background-color: #f44336;
 }
 
-/* Hover cho li để khi hover vào thẻ con của thẻ More thì thẻ More sẽ bị không mất màu */
-#nav > li:hover > a,
-#nav .subnav > li:hover a {
-  color: #000;
-  background-color: #ccc;
+.mobile-menu-btn:hover {
+    background-color: #ccc;
+    color: #000;
 }
 
-/* Chỉnh icon arrow-down ở header*/
-#nav .nav-arrow-down {
-  /* Icon cũng thuộc kiểu font */
-  font-size: 14px;
-}
-
-#header .search-btn {
-  /* Thuộc tính giúp phần tử trôi nổi ở bên nào(ở đây cụ thể là bên phải) */
-  float: right;
-  padding: 0 21px;
-}
-/* Khi di vào nút button search đổi màu */
-#header .search-btn:hover {
-  background-color: #f44336;
-  /* Thuộc tính thay đổi hình dạng trỏ chuột */
-  cursor: pointer;
-}
-
-/* Chỉnh icon search ở header */
-#header .search-icon {
-  color: #fff;
-  font-size: 20px;
-  line-height: 46px;
-}
-
+/* Slider */
 #slider {
-  /* Thuộc tính position ở slider giúp bảo toàn kích thước slider và để text-content nằm trên 1 lớp so với slider 
-  nhằm tránh chiếm thêm diện tích slider  */
-  position: relative;
-  /* Vì thuộc tính position ở header là fixe nên slider sẽ chiếm luôn nên cần khoảng trống */
-  margin-top: 46px;
-  /* Chiều cao bằng 1/2 chiều ngang */
-  padding-top: 50%;
-  background: url('/html,css/W3_Band/assets/img/slider/slider1.jpg') top center / cover no-repeat;
+    position: relative;
+    margin-top: 46px;
+    padding-top: 50%;
+    background: url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=80') top center / cover no-repeat;
 }
 
 #slider .text-content {
-  /* Thuộc tính absolute chỉnh vị trí chữ trong slider 
-  3 thuộc tính đi cùng nhau căn giữa 1 phần tử theo chiều ngang gồm
-  position, left, transform*/
-  position: absolute;
-  /* Di chuyển méo trái của phần tử đến 50% chiều rộng phần tử cha */
-  /* Tuy nhiên, lúc này mép trái của phần tử nằm ở giữa phần tử cha, khiến phần tử bị lệch sang phải */
-  /* left: 50%; */
-  /* Thuộc tính transform áp dụng phép biến đổi 2d, 3d cho phần tử mà cụ thể ở đây là 
-  Dịch chuyển phần tử theo chiều ngang (trục X) một khoảng bằng 50% chiều rộng của chính nó về bên trái.*/
-  /* transform: translateX(-50%); */
-  width: 100%;
-  /* Cách phía bên dưới slider 47px */
-  bottom: 47px;
-  color: #fff;
-  /* Căn giữa văn bản */
-  text-align: center;
+    position: absolute;
+    bottom: 47px;
+    color: #fff;
+    width: 100%;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
+
 #slider .text-heading {
-  /* Độ dày chữ */
-  font-weight: 500;
-  font-size: 24px;
+    font-weight: 500;
+    font-size: 26px;
 }
+
 #slider .text-description {
-  margin-top: 25px;
+    font-size: 15px;
+    margin-top: 15px;
 }
 
-#content {
-
-}
-
+/* Content */
 #content .content-section {
     width: 800px;
     max-width: 100%;
-    padding: 64px 0 112px;
+    padding: 64px 16px 80px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 16px;
-    padding-right: 16px;
 }
 
 #content .section-heading {
     font-size: 30px;
     font-weight: 500;
     text-align: center;
-    /* Khoảng cách các chữ trong từ */
-    letter-spacing: 3px;
+    letter-spacing: 4px;
 }
 
 #content .section-sub-heading {
-  text-align: center;
-  font-size: 15px;
-  margin-top: 25px;
-  /* Thuộc tính phong cách của font, ở đây là nghiêng*/
-  font-style: italic;
-  /* Thuộc tính làm mờ */
-  opacity: 0.6;
+    font-size: 15px;
+    text-align: center;
+    margin-top: 20px;
+    font-style: italic;
+    opacity: 0.65;
 }
 
 #content .about-text {
-  margin-top: 25px;
-  font-size: 15px;
-  /* Căn đều 2 bên */
-  text-align: justify;
-  line-height: 1.5;
+    margin-top: 25px;
+    font-size: 15px;
+    text-align: justify;
+    line-height: 1.5;
 }
 
-#content .members-list {
-  margin-top: 48px;
+/* Member list */
+#content .member-list {
+    margin-top: 42px;
 }
 
 #content .member-name {
-  font-size: 15px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 #content .member-img {
-  width: 154px;
-  margin-top: 15px;
-  /* Bo góc ảnh */
-  border-radius: 4px;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    margin-top: 15px;
+    border-radius: 4px;
 }
 
+/* Tour section */
 .tour-section {
-  background-color: #000;
+    background-color: #000;
 }
 
-.tickets-list { 
-  background-color: #fff;
-  margin-top: 40px;
+.tickets-list {
+    background-color: #fff;
+    margin-top: 40px;
+    list-style: none;
 }
 
 .tickets-list li {
-  color: #757575;
-  font-size: 15px;
-  padding: 8px 16px;
-  /* Đường viền */
-  border-bottom: 1px solid #ddd;
-   /* Kiểu danh sách mặc đinh là none, áp dụng cho ul li */
-   list-style-type: none;
+    color: #757575;
+    font-size: 15px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #ddd;
 }
 
-.tickets-list .sold-out {  
-  background-color: #f44336;
-  color: #fff;
-  padding: 3px 8px;
-  margin: 0 0 0 16px;
+.tickets-list .sold-out {
+    background-color: #f44336;
+    color: #fff;
+    padding: 3px 8px;
+    margin-left: 16px;
+    font-size: 13px;
 }
 
 .tickets-list .quantity {
-  /* Thuộc tính float đi cùng thuộc tính display: block 
-  Khi bỏ đi float sẽ quay về trạng thái display: inline của thẻ span*/
-  float: right;
-  background-color: #000;
-  color: #fff;
-  width: 24px;
-  height: 24px;
-  text-align: center;
-  line-height: 24px;
-  border-radius: 50%;
-  /* Do cái hình tròn bị thụt xuống tầm 3px nên cần lùi lên 3px */
-  margin-top: -3px;
+    float: right;
+    width: 24px;
+    height: 24px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    margin-top: -2px;
 }
 
 /* Places */
 .places-list {
-  margin-top: 32px;
+    margin-top: 24px;
 }
 
 .place-img {
-  width: 100%;
-  /* Loại bỏ khoảng cách giữa ảnh và content */
-  display: block;
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
 }
 
 .place-img:hover {
-  opacity: 0.6;
+    opacity: 0.7;
 }
 
 .place-body {
-  background-color: #fff;
-  padding: 16px;
-  font-size: 15px;
+    padding: 16px;
+    font-size: 15px;
+    background-color: #fff;
 }
 
 .place-heading {
-  margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .place-time {
-  margin-top: 15px;
-  color: #757575;
+    margin-top: 12px;
+    color: #757575;
 }
 
 .place-desc {
-  margin: 15px 0;
-  line-height: 1.4;
+    margin-top: 12px;
+    line-height: 1.4;
 }
 
-/* Giao diện model và lớp phủ overlay*/
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* Lớp phủ overlay */
-  background-color: rgba(0, 0, 0, 0.4);
-  /* Căn giữa phần tử theo chiều dọc */
-  align-items: center;
-  /* Căn giữa phần tử theo chiều ngang */
-  justify-content: center;
-  display: none;
-}
-
-/* ✔ Dùng .class1.class2 khi cần điều kiện cụ thể để đảm bảo style chỉ áp dụng khi cả hai class xuất hiện cùng lúc, tránh ảnh hưởng ngoài ý muốn.*/
-/* ✔ Dùng .class1 {} và .class2 {} riêng biệt khi cần tái sử dụng style linh hoạt cho nhiều phần tử khác nhau. */
-.modal.open {
-  display: flex;
-}
-
-.modal-container {
-  position: relative;
-  background-color: #fff;
-  width: 900px;
-  max-width: calc(100% - 32px);
-  min-height: 200px;
-  /* animation: gọi hàm chuyển động + kiểu chuyển động + thời gian chuyển động */
-  animation: modalFadeIn ease .5s;
-}
-
-.modal-header {
-  background: #009688;
-  height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  color: #fff;
-}
-
-.modal-close {
-  position: absolute;
-  right: 0;
-  top: 0;
-  color: #fff;
-  padding: 12px;
-}
-
-.modal-close:hover, #buy-tickets:hover {
-  background-color: #ccc;
-  color: #000;
-  /* Thay đổi hình dạng trỏ chuột */
-  cursor: pointer;
-}
-
-.modal-buy-ticket {
-  margin-right: 16px;
-}
-
-.modal-body {
-  padding: 0 16px;
-}
-
-.modal-label {
-  display: block;
-  font-size: 15px;
-  margin: 15px 0;
-}
-
-.modal-input {
-  display: block;
-  padding: 8px;
-  width: 100%;
-  border: 1px solid #ccc;
-}
-
-#buy-tickets {
-  display: block;
-  margin: 15px 0;
-  padding: 16px;
-  width: 100%;
-  background-color: #009688;
-  color: #fff;
-  border: none;
-  font-size: 15px;
-  /* Viết hoa */
-  text-transform: uppercase;
-}
-
-.modal-footer .modal-help {
-  text-align: right;
-  padding: 16px;
-  font-size: 15px;
-}
-
-.modal-help a {
-  color: #2196F3;
-}
-
+/* Contact */
 .contact-content {
-  margin-top: 48px;
+    margin-top: 48px;
 }
 
-.contact-infor {
-  font-size: 18px;
-  line-height: 1.4;
+.contact-info {
+    font-size: 17px;
+    line-height: 1.6;
 }
 
-/* Sử dụng Attribute Selector ([attr*="value"]) để chọn các phần tử <i> có class chứa chuỗi "ti-" bên trong, 
-nhưng chỉ khi nó nằm trong phần tử có class .contact. */
-.contact-infor i[class*="ti-"] {
-  width: 30px;
-  display: inline-block;
+.contact-info i {
+    width: 28px;
+    display: inline-block;
 }
 
-.contact-form {
-  font-size: 15px;
+.contact-info a {
+    color: #101aef;
+    opacity: 0.85;
 }
 
 .contact-form .form-control {
-  padding: 10px;
-  border: 1px solid #ccc;
-  width: 100%;
-  /* Đường viền ngoài thẻ input*/
-  outline: none;
+    padding: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    font-size: 15px;
 }
 
-/* Map section */
+/* Map */
 .map-section img {
-  width: 100%;
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(40%);
 }
 
+/* Footer */
 #footer {
-  padding: 64px 16px;
-  text-align: center;
-}
-
-#footer .socials-list {
-  font-size: 24px;
+    padding: 64px 16px;
+    text-align: center;
 }
 
 #footer .socials-list a {
-  color: rgba(0, 0, 0, 0.6);
-  text-decoration: none;
+    font-size: 22px;
+    color: rgba(0, 0, 0, 0.6);
+    text-decoration: none;
+    margin: 0 6px;
 }
 
-#footer .copyright a:hover,
 #footer .socials-list a:hover {
-  color: rgba(0, 0, 0, 0.3);
+    color: rgba(0, 0, 0, 0.35);
 }
 
 #footer .copyright {
-  margin-top: 15px;
-  color: rgba(0, 0, 0, 0.6);
+    margin-top: 15px;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
 }
 
-#footer .copyright a {
-  color: rgba(0, 0, 0, 0.6);
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    display: none;
+    z-index: 200;
 }
 
+.modal.open {
+    display: flex;
+}
 
-/* Tạo ra chuyển động lên xuống cho modal */
+.modal-container {
+    background: #fff;
+    width: 650px;
+    max-width: calc(100% - 32px);
+    position: relative;
+    animation: modalFadeIn 0.35s ease;
+}
+
+.modal-header {
+    background: #009688;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #fff;
+}
+
+.modal-close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #fff;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-close:hover {
+    background-color: #ccc;
+    color: #000;
+}
+
+.modal-body {
+    padding: 16px;
+}
+
+.modal-label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.modal-input {
+    border: 1px solid #ccc;
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+#buy-tickets {
+    background: #009688;
+    border: none;
+    color: #fff;
+    width: 100%;
+    font-size: 15px;
+    text-transform: uppercase;
+    padding: 16px;
+    cursor: pointer;
+}
+
+#buy-tickets:hover {
+    opacity: 0.9;
+}
+
+.modal-footer {
+    padding: 16px;
+    text-align: right;
+}
+
+.modal-footer a {
+    color: #2196F3;
+}
+
 @keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    /* Từ vị trí Y = - 100px */
-    transform: translateY(-130px);
-  }
-
-  to {
-    opacity: 1;
-    /* Đến vị trí Y = 0 */
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
