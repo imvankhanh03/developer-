@@ -1,0 +1,153 @@
+/* Nạp file này SAU style.css */
+
+/* Nút menu: ẩn trên máy tính */
+.menu-btn {
+  display: none;
+}
+
+/* Cuộn tới section không bị header che */
+#band, #tour, #contact {
+  scroll-margin-top: 46px;
+}
+
+/* ===== Tablet: 740px - 1023px ===== */
+@media (min-width: 740px) and (max-width: 1023px) {
+  #nav li a {
+    padding: 0 16px;
+  }
+
+  #slider {
+    padding-top: 60%;
+  }
+}
+
+/* ===== Điện thoại: dưới 740px ===== */
+@media (max-width: 739px) {
+  /* Header + menu */
+  #header {
+    height: auto;
+    min-height: 46px;
+  }
+
+  .menu-btn {
+    display: block;
+    width: 46px;
+    height: 46px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  #header .search-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  #nav {
+    display: none;
+    width: 100%;
+    max-height: calc(100vh - 46px);
+    overflow-y: auto;
+  }
+
+  #header.open #nav {
+    display: block;
+  }
+
+  #nav > li {
+    display: block;
+  }
+
+  #nav .subnav {
+    display: block;
+    position: static;
+    background: none;
+    box-shadow: none;
+  }
+
+  #nav .subnav a {
+    color: #fff;
+    padding-left: 48px;
+  }
+
+  /* Slider */
+  #slider {
+    padding-top: 75%;
+  }
+
+  #slider .text-content {
+    bottom: 20px;
+    padding: 0 16px;
+  }
+
+  #slider .text-description {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  /* Nội dung */
+  #content .content-section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  /* Các cột xếp dọc */
+  .col-half,
+  .col-third {
+    width: 100%;
+  }
+
+  #content .members-list .col + .col,
+  .places-list .col + .col {
+    margin-top: 32px;
+  }
+
+  #content .member-img {
+    width: 60%;
+    max-width: 240px;
+  }
+
+  /* Liên hệ */
+  .contact-form {
+    margin-top: 32px;
+  }
+
+  .contact-form .col-half + .col-half {
+    margin-top: 8px;
+  }
+
+  /* 16px để iPhone không tự phóng to khi gõ */
+  .contact-form .form-control,
+  .modal-input {
+    font-size: 16px;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+  }
+
+  /* Bản đồ, footer */
+  .map-section img {
+    display: block;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  #footer {
+    padding: 40px 16px;
+  }
+
+  /* Modal */
+  .modal-container {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    height: 90px;
+    font-size: 24px;
+  }
+}
